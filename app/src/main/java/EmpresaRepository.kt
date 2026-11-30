@@ -123,14 +123,10 @@ class EmpresaRepository {
             val nomeSolicitante = buscarNomeUsuario(uid) ?: "Alguém"
             if (empresa != null) {
                 val admins = empresa.admins.filter { it != uid }
-                if (admins.isNotEmpty()) {
-                    NotificacaoHelper.enviarParaVarios(
-                        uidsDestino = admins,
-                        titulo = "Novo pedido para entrar 🏢",
-                        mensagem = "$nomeSolicitante quer entrar em ${empresa.nome}"
-                    )
+                if (empresa != null) {
+                    val admins = empresa.admins.filter { it != uid }
                     for (admin in admins) {
-                        NotificacaoHelper.salvarInApp(
+                        NotificacaoHelper.notificar(
                             uidDestino = admin,
                             titulo = "Novo pedido para entrar 🏢",
                             mensagem = "$nomeSolicitante quer entrar em ${empresa.nome}",
@@ -175,7 +171,7 @@ class EmpresaRepository {
 
             val grupoId = "empresa_${empresaId}_geral"
             enviarMensagemSistema(grupoId, "$nomeNovo entrou no grupo")
-            NotificacaoHelper.salvarInApp(
+            NotificacaoHelper.notificar(
                 uidDestino = uidNovo,
                 titulo = "Bem-vindo à empresa! 🎉",
                 mensagem = "Você foi aprovado em ${empresa.nome}",

@@ -208,10 +208,11 @@ class ChatListFragment : Fragment() {
 
     private fun statusDoChat(chat: Chat): String {
         if (chat.ehGrupo) return ThemeManager.STATUS_ONLINE
-        val uidAtual = auth.currentUser?.uid ?: return ThemeManager.STATUS_ONLINE
+        val uidAtual = auth.currentUser?.uid ?: return ThemeManager.STATUS_OFFLINE
         val outroUid = chat.participantes.firstOrNull { it != uidAtual }
-            ?: return ThemeManager.STATUS_ONLINE
-        return statusUsuarios[outroUid] ?: ThemeManager.STATUS_ONLINE
+            ?: return ThemeManager.STATUS_OFFLINE
+        // ⭐ MUDANÇA AQUI: Se não achar, é OFFLINE
+        return statusUsuarios[outroUid] ?: ThemeManager.STATUS_OFFLINE
     }
 
     private fun carregarChats() {

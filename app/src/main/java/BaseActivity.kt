@@ -91,7 +91,7 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        atualizarStatusAutomatico(online = false)
+        atualizarStatusAutomatico(online = false) // Dispara o offline assim que sair
     }
 
     override fun finish() {
@@ -101,15 +101,21 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
+    // Substitua a função atual por esta:
     private fun atualizarStatusAutomatico(online: Boolean) {
         val uid = auth.currentUser?.uid ?: return
-        val novoStatus = if (online) ThemeManager.STATUS_ONLINE else ThemeManager.STATUS_AUSENTE
+        val novoStatus = if (online) ThemeManager.STATUS_ONLINE else ThemeManager.STATUS_OFFLINE
 
         db.collection("usuarios").document(uid).get()
             .addOnSuccessListener { doc ->
-                val statusAtual = doc.getString("status") ?: ThemeManager.STATUS_ONLINE
+                val statusAtual = doc.getString("status") ?: ThemeManager.STATUS_OFFLINE
+
+                // ⭐ Se o usuário escolheu "Não Perturbe" ou "Invisível" manualmente, a gente respeita.
+                // Só mudamos automaticamente se estiver Online, Ausente ou Offline.
                 val podeAtualizar = statusAtual == ThemeManager.STATUS_ONLINE ||
-                        statusAtual == ThemeManager.STATUS_AUSENTE
+                        statusAtual == ThemeManager.STATUS_AUSENTE ||
+                        statusAtual == ThemeManager.STATUS_OFFLINE
+
                 if (podeAtualizar && statusAtual != novoStatus) {
                     db.collection("usuarios").document(uid).update("status", novoStatus)
                 }

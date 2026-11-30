@@ -16,6 +16,9 @@ import java.util.Calendar
 
 class EstatisticasEmpresaActivity : BaseActivity() {
 
+    // ⭐ Desativa o tema automático para manter o design limpo e legível
+    override val aplicarTemaAutomatico: Boolean = false
+
     private lateinit var txtStatMembros: TextView
     private lateinit var txtStatTrabalhos: TextView
     private lateinit var txtStatCandidaturas: TextView
@@ -32,6 +35,8 @@ class EstatisticasEmpresaActivity : BaseActivity() {
 
         empresaId = intent.getStringExtra("empresaId") ?: ""
         if (empresaId.isEmpty()) {
+            // ⭐ Se não tiver ID, avisa e fecha a tela
+            android.widget.Toast.makeText(this, "Erro: Empresa não encontrada.", android.widget.Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -46,9 +51,6 @@ class EstatisticasEmpresaActivity : BaseActivity() {
         containerTop3 = findViewById(R.id.containerTop3)
 
         carregarDashboard()
-
-        ThemeManager.aplicarCores(this, findViewById(android.R.id.content))
-        ThemeManager.aplicarCoresTexto(this, findViewById(android.R.id.content))
     }
 
     private fun carregarDashboard() {
@@ -102,7 +104,9 @@ class EstatisticasEmpresaActivity : BaseActivity() {
                     .take(3)
 
                 desenharTop3(top3)
-            } catch (_: Exception) { }
+            } catch (_: Exception) {
+                android.widget.Toast.makeText(this@EstatisticasEmpresaActivity, "Erro ao carregar dados.", android.widget.Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -156,9 +160,9 @@ class EstatisticasEmpresaActivity : BaseActivity() {
             barra.layoutParams = params
 
             if (porDia[i] == maxValor && maxValor > 0) {
-                barra.setBackgroundColor(0xFF43A047.toInt())
+                barra.setBackgroundColor(0xFF1E88E5.toInt()) // Azul
             } else {
-                barra.setBackgroundColor(0xFF66BB6A.toInt())
+                barra.setBackgroundColor(0xFF64B5F6.toInt()) // Azul Claro
             }
 
             containerGrafico.addView(itemView)

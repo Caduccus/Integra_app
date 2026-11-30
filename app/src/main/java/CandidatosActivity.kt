@@ -183,6 +183,13 @@ class CandidatosActivity : BaseActivity() {
                 } else {
                     getString(R.string.candidatos_rejeitado_notif_msg, tituloTrabalho)
                 }
+                NotificacaoHelper.notificar(
+                    uidDestino = candidato.uid,
+                    titulo = titulo,
+                    mensagem = msg,
+                    tipo = "candidatura",
+                    refId = trabalhoId
+                )
 
                 NotificacaoHelper.enviar(uidDestino = candidato.uid, titulo = titulo, mensagem = msg)
                 NotificacaoHelper.salvarInApp(

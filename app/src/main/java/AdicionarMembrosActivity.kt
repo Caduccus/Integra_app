@@ -207,17 +207,20 @@ class AdicionarMembrosActivity : BaseActivity() {
             try {
                 val docChat = db.collection("chats").document(chatId).get().await()
                 val nomeGrupo = docChat.getString("nome") ?: "um grupo"
-
                 val uidAtual = auth.currentUser?.uid ?: return@launch
                 val docMeu = db.collection("usuarios").document(uidAtual).get().await()
                 val meuNome = docMeu.getString("nome") ?: "Usuário"
 
-                NotificacaoHelper.enviarParaVarios(
-                    uidsDestino = uids,
-                    titulo = "Adicionado a um grupo",
-                    mensagem = "$meuNome te adicionou ao grupo '$nomeGrupo'",
-                    chatId = chatId
-                )
+                for (uid in uids) {
+                    NotificacaoHelper.notificar(
+                        uidDestino = uid,
+                        titulo = "Adicionado a um grupo",
+                        mensagem = "$meuNome te adicionou ao grupo '$nomeGrupo'",
+                        tipo = "grupo",
+                        refId = chatId,
+                        chatId = chatId
+                    )
+                }
             } catch (_: Exception) { }
         }
     }

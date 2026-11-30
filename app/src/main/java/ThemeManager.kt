@@ -306,6 +306,8 @@ object ThemeManager {
     const val STATUS_NAO_PERTUBE = "nao_pertube"
     const val STATUS_INVISIVEL = "invisivel"
 
+    const val STATUS_OFFLINE = "offline"
+
     fun getStatusColor(status: String): Int = when (status) {
         STATUS_ONLINE      -> 0xFF4CAF50.toInt()
         STATUS_AUSENTE     -> 0xFFFFC107.toInt()
@@ -319,6 +321,7 @@ object ThemeManager {
         STATUS_AUSENTE     -> "Ausente"
         STATUS_NAO_PERTUBE -> "Não perturbe"
         STATUS_INVISIVEL   -> "Invisível"
+        STATUS_OFFLINE     -> "Offline"
         else               -> "Online"
     }
 }

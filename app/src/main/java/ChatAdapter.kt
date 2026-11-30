@@ -24,12 +24,13 @@ class ChatAdapter(
     private val nomeDoChat: (Chat) -> String,
     private val fotoDoChat: (Chat) -> String,
     private val contextoDoChat: (Chat) -> String,
-    private val statusDoChat: (Chat) -> String = { ThemeManager.STATUS_ONLINE },
+    private val statusDoChat: (Chat) -> String = { ThemeManager.STATUS_OFFLINE },
     private val onClick: (Chat) -> Unit,
     private val onProfileClick: (Chat) -> Unit = {},
     private val onLongClick: (Chat) -> Unit = {}
 ) : RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
 
+    // ⭐ O ViewHolder é onde as variáveis de tela (findViewById) devem ficar!
     class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val card: MaterialCardView = itemView.findViewById(R.id.cardChat)
         val containerAvatar: FrameLayout = itemView.findViewById(R.id.containerAvatarChat)
@@ -39,7 +40,10 @@ class ChatAdapter(
         val txtHora: TextView = itemView.findViewById(R.id.txtHoraChat)
         val txtContexto: TextView = itemView.findViewById(R.id.txtContextoChat)
         val txtUltima: TextView = itemView.findViewById(R.id.txtUltimaMensagem)
-        val imgPinoFixado: ImageView = itemView.findViewById(R.id.imgPinoFixado) // ⭐ NOVO
+
+        // ⭐ Variáveis novas declaradas AQUI dentro
+        val imgPinoFixado: ImageView = itemView.findViewById(R.id.imgPinoFixado)
+        val imgIconeGrupo: ImageView = itemView.findViewById(R.id.imgIconeGrupo)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
@@ -63,12 +67,15 @@ class ChatAdapter(
             holder.imgPinoFixado.visibility = View.GONE
         }
 
-        if (!chat.ehGrupo) {
+        // ⭐ Lógica do Ícone de Grupo e Bolinha de Status
+        if (chat.ehGrupo) {
+            holder.imgIconeGrupo.visibility = View.VISIBLE
+            holder.dotStatus.visibility = View.GONE // Grupo não tem bolinha
+        } else {
+            holder.imgIconeGrupo.visibility = View.GONE
             holder.dotStatus.visibility = View.VISIBLE
             val cor = ThemeManager.getStatusColor(statusDoChat(chat))
             holder.dotStatus.backgroundTintList = ColorStateList.valueOf(cor)
-        } else {
-            holder.dotStatus.visibility = View.GONE
         }
 
         val contexto = contextoDoChat(chat)
@@ -96,8 +103,13 @@ class ChatAdapter(
             holder.imgFoto.imageTintList = null
             holder.imgFoto.setPadding(0, 0, 0, 0)
         } else {
-            holder.imgFoto.setImageResource(R.drawable.ic_person)
-            holder.imgFoto.imageTintList = ColorStateList.valueOf(0xFF8696A0.toInt()) // Cinza WhatsApp
+            // ⭐ Se não tiver foto, mostra ícone de grupo ou de pessoa
+            if (chat.ehGrupo) {
+                holder.imgFoto.setImageResource(R.drawable.ic_group)
+            } else {
+                holder.imgFoto.setImageResource(R.drawable.ic_person)
+            }
+            holder.imgFoto.imageTintList = ColorStateList.valueOf(0xFF8696A0.toInt()) // Cinza
             val pad = (10 * holder.itemView.resources.displayMetrics.density).toInt()
             holder.imgFoto.setPadding(pad, pad, pad, pad)
         }

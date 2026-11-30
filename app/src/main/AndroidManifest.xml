@@ -62,6 +62,7 @@
         <activity android:name=".LanguageActivity" android:exported="false" />
         <activity android:name=".ListaAmigosActivity" android:exported="false" />
         <activity android:name=".NovaConversaActivity" android:exported="false" />
+        <activity android:name=".EstatisticasEmpresaActivity" android:exported="false" />
 
         <!-- ⭐ FILE PROVIDER (Fica DENTRO do application) -->
         <provider

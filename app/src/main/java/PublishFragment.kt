@@ -228,7 +228,7 @@ class PublishFragment : Fragment() {
                 timestamp = System.currentTimeMillis(),
                 empresaId = empresaSelecionada?.id ?: "",
                 empresaNome = empresaSelecionada?.nome ?: "",
-                bannerUrl = bannerUrlUploaded // ⭐ ADICIONADO AQUI
+                bannerUrl = bannerUrlUploaded
             )
 
             val sucesso = repository.publicar(trabalho)
@@ -236,6 +236,24 @@ class PublishFragment : Fragment() {
             btnPublicar.text = getString(R.string.publicar_btn)
 
             if (sucesso) {
+                // ⭐ NOTIFICA OS OUTROS MEMBROS DA EMPRESA (SE HOUVER)
+                if (empresaSelecionada != null) {
+                    try {
+                        for (membroUid in empresaSelecionada!!.membros) {
+                            if (membroUid != uid) {
+                                NotificacaoHelper.notificar(
+                                    uidDestino = membroUid,
+                                    titulo = "Nova vaga publicada! 💼",
+                                    mensagem = "Uma nova vaga '$titulo' foi publicada na empresa ${empresaSelecionada!!.nome}.",
+                                    tipo = "trabalho",
+                                    refId = ""
+                                )
+                            }
+                        }
+                    } catch (_: Exception) { }
+                }
+
+                // MOSTRA O TOAST DE SUCESSO E LIMPA O FORMULÁRIO
                 val msg = if (empresaSelecionada != null) {
                     getString(R.string.publicar_sucesso_empresa, empresaSelecionada!!.nome)
                 } else {

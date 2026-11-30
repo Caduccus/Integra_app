@@ -3,12 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#0B141A"
     android:orientation="vertical">
 
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#1A000000"
+        android:background="#1F2C34"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="12dp">
@@ -22,15 +24,15 @@
             android:clickable="true"
             android:focusable="true"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/white" />
+            app:tint="#E9EDEF" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="Estatísticas"
-            android:textColor="@color/white"
+            android:text="@string/estat_titulo"
+            android:textColor="#E9EDEF"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -47,15 +49,16 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Cards de Resumo -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#33FFFFFF"
+                app:cardBackgroundColor="#1F2C34"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="6dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#66FFFFFF">
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#33FFFFFF">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -83,8 +86,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/gerenciar_tab_membros"
-                            android:textColor="#B3FFFFFF"
+                            android:text="@string/estat_membros"
+                            android:textColor="#8696A0"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -108,8 +111,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/admin_lista_trabalhos"
-                            android:textColor="#B3FFFFFF"
+                            android:text="@string/estat_trabalhos"
+                            android:textColor="#8696A0"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -133,8 +136,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Candidaturas"
-                            android:textColor="#B3FFFFFF"
+                            android:text="@string/estat_candidaturas"
+                            android:textColor="#8696A0"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -158,22 +161,23 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/gerenciar_tab_pendentes"
-                            android:textColor="#B3FFFFFF"
+                            android:text="@string/estat_pendentes"
+                            android:textColor="#8696A0"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Card Gráfico -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#33FFFFFF"
+                app:cardBackgroundColor="#1F2C34"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="6dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#66FFFFFF">
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#33FFFFFF">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -185,8 +189,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
-                        android:text="📈  Candidaturas nos últimos 7 dias"
-                        android:textColor="@color/white"
+                        android:text="@string/estat_grafico_titulo"
+                        android:textColor="#E9EDEF"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -199,15 +203,16 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Card Top 3 -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#33FFFFFF"
+                app:cardBackgroundColor="#1F2C34"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="6dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="#66FFFFFF">
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#33FFFFFF">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -219,8 +224,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="12dp"
-                        android:text="🔥  Trabalhos mais concorridos"
-                        android:textColor="@color/white"
+                        android:text="@string/estat_top3_titulo"
+                        android:textColor="#E9EDEF"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
